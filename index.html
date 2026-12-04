@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quoneul Studio | 쿼늘 스튜디오</title>
+  <meta name="description" content="Quoneul Studio (쿼늘 스튜디오) — Mobile Apps, Mini-Apps, Games & Digital Media Studio based in Seoul, South Korea." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f8fa;
+      --border: #e5e8eb;
+      --text: #191f28;
+      --muted: #4e5968;
+      --accent: #3182f6;
+      --accent-soft: #e8f3ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .hero {
+      padding: 80px 0 64px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 46px);
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:hover { text-decoration: none; opacity: 0.92; }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    section { padding: 48px 0; border-top: 1px solid var(--border); }
+    h2 {
+      font-size: 24px;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 28px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .card-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .card h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .info-item { font-size: 14px; color: var(--muted); }
+    .info-item strong { display: block; color: var(--text); font-size: 13px; margin-bottom: 4px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0 56px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-weight: 600;
+    }
+    .footer-links a { color: var(--muted); }
+    .footer-links a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">
+        <span class="brand-dot" aria-hidden="true"></span>
+        Quoneul Studio
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#focus">Business</a>
+        <a href="#contact">Contact</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <span class="badge">Digital Product &amp; Media Studio · Seoul, South Korea</span>
+      <h1>일상을 더 즐겁고 편리하게,<br />Quoneul Studio (쿼늘 스튜디오)</h1>
+      <p>
+        Quoneul Studio builds practical mobile apps, interactive mini-apps, casual mobile games,
+        and original digital media content for users in Korea and worldwide.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:k3000js@gmail.com">Contact Us (문의하기)</a>
+        <a class="btn btn-secondary" href="/privacy.html">Privacy Policy (개인정보처리방침)</a>
+      </div>
+    </div>
+
+    <section id="focus">
+      <h2>What We Build · 사업 영역</h2>
+      <p class="section-sub">응용 소프트웨어 개발 및 공급업 · 미디어콘텐츠창작업 · 광고 대행업</p>
+      <div class="grid">
+        <article class="card">
+          <div class="card-tag">Mobile Apps</div>
+          <h3>모바일 앱 개발</h3>
+          <p>Android 및 iOS 사용자를 위한 실용적인 생활 유틸리티·생산성·금융 계산 앱을 기획하고 운영합니다.</p>
+        </article>
+        <article class="card">
+          <div class="card-tag">Mini-Apps</div>
+          <h3>인앱 미니앱 &amp; 웹앱</h3>
+          <p>별도 설치 없이 빠르게 사용할 수 있는 모바일 웹앱과 인앱 미니앱 서비스를 제작합니다.</p>
+        </article>
+        <article class="card">
+          <div class="card-tag">Mobile Games</div>
+          <h3>캐주얼 모바일 게임</h3>
+          <p>짧은 시간에도 몰입할 수 있는 경량 캐주얼 게임과 인터랙티브 콘텐츠를 개발합니다.</p>
+        </article>
+        <article class="card">
+          <div class="card-tag">Digital Media</div>
+          <h3>디지털 콘텐츠 &amp; 미디어</h3>
+          <p>오리지널 영상·오디오 콘텐츠와 생활·경제·건강 정보 퍼블리싱 채널을 운영합니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Company &amp; Support · 기업 정보 및 고객지원</h2>
+      <p class="section-sub">앱 이용 문의, 제휴 제안, 개인정보 관련 요청은 아래 공식 연락처로 접수해 주세요.</p>
+      <div class="contact-box">
+        <div class="info-item">
+          <strong>Legal Business Name (상호)</strong>
+          Quoneul Studio (쿼늘 스튜디오)
+        </div>
+        <div class="info-item">
+          <strong>Representative (대표자)</strong>
+          Minho Kim (김민호)
+        </div>
+        <div class="info-item">
+          <strong>Business Registration No. (사업자등록번호)</strong>
+          221-17-95422
+        </div>
+        <div class="info-item">
+          <strong>Support &amp; Business Email (공식 이메일)</strong>
+          <a href="mailto:k3000js@gmail.com">k3000js@gmail.com</a>
+        </div>
+        <div class="info-item">
+          <strong>Address (사업장 소재지)</strong>
+          201-J911, 207 Jungdae-ro, Songpa-gu, Seoul, 05702, Republic of Korea<br />
+          서울특별시 송파구 중대로 207, 2층 201-J911호(가락동, 대명빌딩)
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-meta">
+        <div><strong>Quoneul Studio (쿼늘 스튜디오)</strong> · Representative: Minho Kim (김민호) · Business Registration No.: 221-17-95422</div>
+        <div>201-J911, 207 Jungdae-ro, Songpa-gu, Seoul, 05702, Republic of Korea · Contact: k3000js@gmail.com</div>
+        <div>&copy; 2026 Quoneul Studio. All rights reserved.</div>
+      </div>
+      <div class="footer-links">
+        <a href="/privacy.html">Privacy Policy (개인정보처리방침)</a>
+        <a href="/terms.html">Terms of Service (이용약관)</a>
+        <a href="/app-ads.txt">app-ads.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
