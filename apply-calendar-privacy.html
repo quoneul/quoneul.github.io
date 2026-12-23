@@ -45,9 +45,11 @@
       <li>사용 이벤트: 화면 조회(달력, 날짜 목록, 날짜별 공고, 상세), 공고 상세 열람, 즐겨찾기 켜기/끄기, 새로고침, 지역 필터 선택, 달 이동, 원문 공고 링크 열기.</li>
       <li>이벤트에 붙는 값: 해당 공고의 ID, 선택한 지역 코드, 조회한 달이나 날짜, 발생 시각, 운영체제 구분(android/ios), 앱 버전.</li>
     </ul>
-    <p><strong>기기에만 저장되는 정보(서버로 보내지 않음)</strong></p>
+    <p><strong>기기에 저장되는 정보</strong></p>
     <ul>
-      <li>즐겨찾기 목록, 지역 필터 설정, 공고 데이터 캐시, 접수 알림 예약. 앱 데이터를 지우거나 앱을 삭제하면 기기에서 삭제됩니다.</li>
+      <li>즐겨찾기 목록, 지역 필터 설정, 공고 데이터 캐시, 접수 알림 예약은 기기에 저장합니다. 앱 데이터를 지우거나 앱을 삭제하면 기기에서 삭제됩니다.</li>
+      <li>이 목록과 설정을 통째로 서버에 올리지는 않습니다. 다만 즐겨찾기를 켜거나 끌 때와 지역을 고를 때에는 위의 사용 이벤트(해당 공고의 ID, 선택한 지역 코드)가 무작위 설치 ID와 함께 서버로 전송됩니다.</li>
+      <li>공고 데이터 캐시와 접수 알림 예약은 서버로 보내지 않습니다.</li>
       <li>기기의 백업 기능(Google 백업 등)을 켜 두었다면 위 정보와 설치 ID가 백업에 포함되어, 앱을 다시 설치할 때 복원될 수 있습니다.</li>
     </ul>
     <p>서버에 접속할 때 통신 과정에서 IP 주소가 전달되지만, 사용 기록에 IP 주소를 저장하지 않습니다.</p>
@@ -68,7 +70,9 @@
     <h2>6. 앱이 요청하는 권한</h2>
     <ul>
       <li>알림(선택): 즐겨찾기한 공고의 접수 시작 전날과 마감일에 알려 드리기 위해 요청합니다. 허용하지 않아도 앱을 쓸 수 있습니다.</li>
-      <li>인터넷, 부팅 완료 수신: 공고 데이터를 받고, 기기를 다시 켠 뒤 예약된 알림을 복구하는 데 씁니다.</li>
+      <li>인터넷: 공고 데이터를 받는 데 씁니다.</li>
+      <li>부팅 완료 수신: 기기를 다시 켠 뒤 예약된 알림을 복구하는 데 씁니다.</li>
+      <li>네트워크 상태 확인, 절전 해제, 포그라운드 서비스: 홈 화면 위젯 갱신에 쓰는 Android 공식 라이브러리(WorkManager)가 선언하는 권한입니다. 사용자에게 따로 묻지 않는 일반 권한이며, 이 권한으로 개인정보에 접근하지 않습니다.</li>
     </ul>
 
     <h2>7. 이용자의 권리</h2>
@@ -90,7 +94,7 @@
     <p>Apply Calendar (청약 캘린더, kr.applycalendar.app) is operated by Quoneul Studio. It has no accounts and no ads, and it does not collect your name, contact details, location, or advertising ID.</p>
     <p><strong>What we collect:</strong> anonymous usage events (screen views, opening an announcement, toggling a favorite, refreshing, region filter choices, month changes, opening an external link) together with a random installation ID generated on your device, the related announcement ID or filter value, a timestamp, the platform, and the app version. The installation ID is not linked to any device identifier or account. We do not store IP addresses with these events.</p>
     <p><strong>Why:</strong> only to understand which features are used and to improve the app. We do not sell or share this data. It is stored on Cloudflare infrastructure and kept while the service operates.</p>
-    <p><strong>On your device only:</strong> favorites, filter settings, cached announcements, and scheduled reminders. Uninstalling the app removes them from your device; your device's own backup, if enabled, may restore them and the installation ID on reinstall.</p>
+    <p><strong>Stored on your device:</strong> favorites, filter settings, cached announcements, and scheduled reminders. These lists are not uploaded as a whole, but toggling a favorite or choosing a region sends the usage event described above (the announcement ID or region code) with the installation ID. Cached announcements and scheduled reminders are never sent. Uninstalling the app removes them from your device; your device's own backup, if enabled, may restore them and the installation ID on reinstall.</p>
     <p><strong>Not a government app:</strong> Apply Calendar is an independent app and does not represent any government entity. Announcement data comes from public sources: applyhome.co.kr, apply.lh.or.kr, housing.seoul.go.kr, and data.go.kr.</p>
     <p><strong>Contact:</strong> Quoneul Studio · <a href="mailto:k3000js@gmail.com">k3000js@gmail.com</a></p>
   </div>
